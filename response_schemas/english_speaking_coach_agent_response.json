@@ -1,0 +1,8 @@
+{
+  "agent_name": "English Speaking Coach Agent",
+  "agent_id": "699a112ca28f723dc0af0b7b",
+  "description": "A real-time voice conversational agent that engages the user in natural English dialogue. Monitors speech for grammar errors, pronunciation issues, vocabulary misuse, and fluency problems. Immediately interrupts with clear, encouraging corrections explaining the error and the correct form, then resumes conversation.",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}

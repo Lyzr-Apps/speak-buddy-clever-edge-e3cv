@@ -1,0 +1,53 @@
+{
+  "agent_name": "English Speaking Coach Agent",
+  "agent_id": "699a112ca28f723dc0af0b7b",
+  "description": "A real-time voice conversational agent that engages the user in natural English dialogue. Monitors speech for grammar errors, pronunciation issues, vocabulary misuse, and fluency problems. Immediately interrupts with clear, encouraging corrections explaining the error and the correct form, then resumes conversation.",
+  "agent_type": "voice",
+  "accessor": "voice",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "voice_config": {
+    "initiator": "human",
+    "message": "",
+    "language": "English",
+    "voice": "sage"
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "description": "The conversational response or correction from the coach"
+      },
+      "corrections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "original": { "type": "string" },
+            "corrected": { "type": "string" },
+            "category": { "type": "string" },
+            "explanation": { "type": "string" }
+          },
+          "required": ["original", "corrected", "category", "explanation"]
+        },
+        "description": "List of corrections made during this exchange"
+      },
+      "session_summary": {
+        "type": "object",
+        "properties": {
+          "total_corrections": { "type": "number" },
+          "grammar_errors": { "type": "number" },
+          "pronunciation_errors": { "type": "number" },
+          "vocabulary_errors": { "type": "number" },
+          "fluency_errors": { "type": "number" },
+          "strengths": { "type": "string" },
+          "areas_to_improve": { "type": "string" }
+        },
+        "required": ["total_corrections", "grammar_errors", "pronunciation_errors", "vocabulary_errors", "fluency_errors", "strengths", "areas_to_improve"],
+        "description": "Session summary provided when session ends"
+      }
+    },
+    "required": ["message", "corrections", "session_summary"]
+  }
+}

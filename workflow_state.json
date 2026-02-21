@@ -1,0 +1,41 @@
+{
+  "agents": [
+    {
+      "agent_id": "699a112ca28f723dc0af0b7b",
+      "name": "English Speaking Coach Agent",
+      "agent_type": "voice",
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Starts Conversation",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "english_speaking_coach_agent",
+        "type": "Agent",
+        "label": "English Speaking Coach Agent",
+        "nodeCategory": "agent"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "english_speaking_coach_agent"
+      }
+    ]
+  }
+}

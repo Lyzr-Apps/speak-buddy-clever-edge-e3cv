@@ -1,0 +1,50 @@
+{
+  "workflow_name": "SpeakEasy English Speaking Coach",
+  "workflow_description": "A real-time voice-based English speaking practice coach that engages users in natural conversation and corrects their grammar, pronunciation, vocabulary, and fluency errors.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Starts Conversation",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "english_speaking_coach_agent",
+      "type": "Agent",
+      "label": "English Speaking Coach Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699a112ca28f723dc0af0b7b",
+      "agent_type": "voice",
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "english_speaking_coach_agent"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "699a112ca28f723dc0af0b7b",
+      "name": "English Speaking Coach Agent",
+      "description": "A real-time voice conversational agent that engages the user in natural English dialogue. Monitors speech for grammar errors, pronunciation issues, vocabulary misuse, and fluency problems. Immediately interrupts with clear, encouraging corrections explaining the error and the correct form, then resumes conversation.",
+      "agent_type": "voice",
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      }
+    }
+  ]
+}
